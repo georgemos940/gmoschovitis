@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="George Moschovitis, web developer and SOC analyst. Personal homepage, 1995 edition.">
+<meta name="description" content="George Moschovitis. I like building websites, web infrastructure and security things. Personal homepage, 1995 edition.">
 <meta name="theme-color" content="#008080">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23008080'/%3E%3Crect x='2' y='2' width='12' height='9' fill='%23c0c0c0'/%3E%3Crect x='3' y='3' width='10' height='7' fill='%23000080'/%3E%3Crect x='4' y='4' width='4' height='1' fill='%23fff'/%3E%3Crect x='5' y='12' width='6' height='2' fill='%23808080'/%3E%3C/svg%3E">
 <title>George Moschovitis</title>
@@ -298,7 +298,7 @@ html.nocur,html.nocur *{cursor:none!important}
 'use strict';
 var ME={
   name:'George Moschovitis',
-  role:'Web developer & SOC analyst',
+  role:'Websites, web infrastructure, security things',
   city:'Greece',
   tz:'UTC+2',
   email:'georgemos940@gmail.com',
@@ -315,7 +315,8 @@ var ME={
   readme:
 'README.TXT  -  George Moschovitis\r\n'+
 '=====================================\r\n\r\n'+
-'Hi. I am George, web developer and SOC analyst.\r\n'+
+'Hi. I am George. I like building websites, web\r\n'+
+'infrastructure, and security things in general.\r\n'+
 'This computer is my homepage. It only holds the\r\n'+
 'basics: who I am and how to reach me.\r\n\r\n'+
 'The work lives elsewhere:\r\n'+
@@ -446,7 +447,7 @@ function dialog(id,title,icon,html,buttons){
 var APPS={};
 APPS.about=function(){
   var b='<div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true">General</button><button class="tab" role="tab" aria-selected="false">Contact</button><button class="tab" role="tab" aria-selected="false">Elsewhere</button></div>'+
-  '<section class="panel bv" role="tabpanel"><div class="pc">'+ICONS.computer+'<div><p><b>'+esc(ME.name)+'</b></p><p>'+esc(ME.role)+'</p><p style="color:var(--muted)">'+esc(ME.city)+' &middot; '+esc(ME.tz)+'</p><p style="color:var(--muted)">'+esc(ME.email)+'</p></div></div><hr class="hr"><dl class="row"><dt>Type:</dt><dd>Web developer, SOC analyst (blue team)</dd><dt>Builds:</dt><dd>Websites, see <b>My Websites</b> on the desktop</dd><dt>Code:</dt><dd><a href="'+ME.github+'" target="_blank" rel="noopener">github.com/georgemos940</a></dd><dt>Profile:</dt><dd><a href="'+(ME.linkedin||'#')+'" class="lnk" target="_blank" rel="noopener">LinkedIn</a></dd><dt>Status:</dt><dd>'+esc(ME.avail)+'</dd><dt>Registered to:</dt><dd>Whoever is reading this</dd></dl><hr class="hr"><div style="margin-bottom:3px">Side-project capacity:</div><div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center"><div class="meter" aria-label="85 percent in use"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div><span>85% in use</span></div></section>'+
+  '<section class="panel bv" role="tabpanel"><div class="pc">'+ICONS.computer+'<div><p><b>'+esc(ME.name)+'</b></p><p>'+esc(ME.role)+'</p><p style="color:var(--muted)">'+esc(ME.city)+' &middot; '+esc(ME.tz)+'</p><p style="color:var(--muted)">'+esc(ME.email)+'</p></div></div><hr class="hr"><dl class="row"><dt>Into:</dt><dd>Building websites, web infrastructure, and security things in general</dd><dt>Builds:</dt><dd>Websites, see <b>My Websites</b> on the desktop</dd><dt>Code:</dt><dd><a href="'+ME.github+'" target="_blank" rel="noopener">github.com/georgemos940</a></dd><dt>Profile:</dt><dd><a href="'+(ME.linkedin||'#')+'" class="lnk" target="_blank" rel="noopener">LinkedIn</a></dd><dt>Status:</dt><dd>'+esc(ME.avail)+'</dd><dt>Registered to:</dt><dd>Whoever is reading this</dd></dl><hr class="hr"><div style="margin-bottom:3px">Side-project capacity:</div><div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center"><div class="meter" aria-label="85 percent in use"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div><span>85% in use</span></div></section>'+
   '<section class="panel bv" role="tabpanel" hidden><p style="margin:0 0 8px">The best way to reach me is e-mail.</p><label class="f">E-mail<div class="fld"><code>'+esc(ME.email)+'</code><button class="btn sm cp" data-v="'+esc(ME.email)+'">Copy</button></div></label><hr class="hr"><dl class="row"><dt>Languages:</dt><dd>Greek, English</dd><dt>Elsewhere:</dt><dd><a href="'+ME.github+'" target="_blank" rel="noopener">GitHub</a> &middot; <a href="'+(ME.linkedin||'#')+'" class="lnk" target="_blank" rel="noopener">LinkedIn</a></dd><dt>CV:</dt><dd><a href="'+ME.cv+'">Download PDF</a></dd></dl></section>'+
   '<section class="panel bv" role="tabpanel" hidden><p style="margin:0 0 8px">Everything I have made lives on other sites. This one only points.</p><div class="lv rows" style="flex:0 0 auto;max-height:170px">'+ME.links.map(function(l){return '<a href="'+(l.u||'#')+'"'+(l.app?' data-app="'+l.app+'"':' target="_blank" rel="noopener"')+'>'+ICONS[l.ic]+'<span>'+esc(l.t)+'</span><small>'+esc(l.d)+'</small></a>'}).join('')+'</div></section>'+
   '<div class="foot"><a class="btn def" href="'+ME.cv+'">Download CV</a><button class="btn mail">E-mail me</button></div>';
@@ -627,7 +628,7 @@ APPS.events=function(){
     evRender=function(){ls.innerHTML=EVLOG.slice().reverse().map(function(v){return '<div class="'+v.l+'"><i></i><span>'+v.t+'</span><span title="'+esc(v.m)+'">'+esc(v.m)+'</span><span>'+esc(v.s)+'</span></div>'}).join('');c.textContent=EVLOG.length+' event(s)'};evRender();
     $('.cl2',e).addEventListener('click',function(){EVLOG.length=0;logEv('w','Shell','Log cleared by user')});
     $('.cp2',e).addEventListener('click',function(){copy(EVLOG.map(function(v){return v.t+' ['+v.l.toUpperCase()+'] '+v.s+': '+v.m}).join('\n'))});
-    $('.ab2',e).addEventListener('click',function(){dialog('evab','Event Viewer','info','<p>A SOC analyst needs logs. This one records what <i>this page</i> does in <i>your</i> browser: windows, network state, tab visibility.</p><p>It lives in memory, in this tab, and is gone when you close it. Nothing is transmitted.</p>')});
+    $('.ab2',e).addEventListener('click',function(){dialog('evab','Event Viewer','info','<p>Security people like logs. This one records what <i>this page</i> does in <i>your</i> browser: windows, network state, tab visibility.</p><p>It lives in memory, in this tab, and is gone when you close it. Nothing is transmitted.</p>')});
   },onClose:function(){evRender=null}});
 };
 var PERF={fl:[],last:performance.now(),load:0,boot:Date.now()};
@@ -734,7 +735,7 @@ APPS.datetime=function(){
 };
 $('#clk').addEventListener('click',function(){APPS.datetime()});
 APPS.welcome=function(force){
-  openWin({id:'welcome',title:'Welcome',ic:'help',dlg:true,w:400,h:200,body:'<div class="body"><div class="tip">'+ICONS.info+'<div><div style="font-weight:bold;margin-bottom:6px">Welcome to Moschovitis 95</div><div class="tx2">Hi, I am George, web developer and SOC analyst.<br><br>This is my homepage, built to feel like an old PC. Double-click around, drag windows, pet the cat. The <b>Contact</b> icon is the serious one.</div></div></div><div class="foot" style="padding:0 14px 12px"><button class="btn def cl3">OK</button></div></div>',onOpen:function(e){
+  openWin({id:'welcome',title:'Welcome',ic:'help',dlg:true,w:400,h:200,body:'<div class="body"><div class="tip">'+ICONS.info+'<div><div style="font-weight:bold;margin-bottom:6px">Welcome to Moschovitis 95</div><div class="tx2">Hi, I am George. I like building websites, web infrastructure, and security things in general.<br><br>This is my homepage, built to feel like an old PC. Double-click around, drag windows, pet the cat. The <b>Contact</b> icon is the serious one.</div></div></div><div class="foot" style="padding:0 14px 12px"><button class="btn def cl3">OK</button></div></div>',onOpen:function(e){
     e.style.height='auto';$('.cl3',e).addEventListener('click',function(){store('welcomed','1');closeWin('welcome')});$('.cl3',e).focus();
   }});
 };
