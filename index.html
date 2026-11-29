@@ -270,7 +270,7 @@ html.nocur,html.nocur *{cursor:none!important}
         <li data-app="notepad:now"><i class="ic" data-ic="note"></i>NOW.TXT</li>
       </ul></li>
     <li data-sub><i class="ic" data-ic="settings"></i>Settings<span class="arr">&#9654;</span>
-      <ul class="bv"><li data-app="display"><i class="ic" data-ic="display"></i>Display</li><li data-app="datetime"><i class="ic" data-ic="clock"></i>Date/Time</li><li data-app="sound"><i class="ic" data-ic="sound"></i>Sounds</li><li data-app="welcome"><i class="ic" data-ic="help"></i>Welcome tips</li></ul></li>
+      <ul class="bv"><li data-app="display"><i class="ic" data-ic="display"></i>Display</li><li data-app="datetime"><i class="ic" data-ic="clock"></i>Date/Time</li><li data-app="sound"><i class="ic" data-ic="sound"></i>Sounds</li><li data-app="welcome"><i class="ic" data-ic="help"></i>Welcome</li></ul></li>
     <li data-app="url:github"><i class="ic" data-ic="github"></i>GitHub</li>
     <li data-app="url:linkedin"><i class="ic" data-ic="linkedin"></i>LinkedIn</li>
     <li data-app="dos:find"><i class="ic" data-ic="find"></i>Find...</li>
@@ -733,13 +733,9 @@ APPS.datetime=function(){
   },onClose:function(){clearInterval(+WM.wins.datetime.el.dataset.iv)}});
 };
 $('#clk').addEventListener('click',function(){APPS.datetime()});
-var TIPS=['There is a cat. Pet it slowly with the mouse. Pick it up and drop it. Leave the cursor still and see what it does.','Double-click or right-click the cat for its Properties: feed it, throw a ball, rename it.','Double-click the icons. Drag windows by the title bar. Right-click the desktop.','Type HELP in the MS-DOS Prompt. Then try SHA256 hello, BASE64 something, or NMAP.','The Event Viewer logs what this page does in your browser, locally. A SOC analyst likes logs.','Dial-Up Networking makes the noise. Turn on sound in the tray first.','Media Player plays three tiny 8-bit tunes, generated live, no files.','Click the clock for a calendar and an analog clock.','Minesweeper is real. Win it and read the message.','Up, Up, Down, Down, Left, Right, Left, Right, B, A.','The two wallpapers were dithered to look like 1995. Display Properties lets you switch.','Recruiters: Contact, My Websites, GitHub, LinkedIn. Everything else is for fun.'];
-APPS.welcome=function(){
-  var i=Math.floor(Math.random()*TIPS.length);
-  openWin({id:'welcome',title:'Welcome to Moschovitis 95',ic:'help',dlg:true,w:420,h:220,body:'<div class="body"><div class="tip">'+ICONS.info+'<div><div style="font-weight:bold;margin-bottom:6px">Did you know...</div><div class="tx2" id="tiptx"></div></div></div><div class="foot" style="justify-content:space-between;padding:0 14px 12px"><label><input type="checkbox" id="tipchk" checked> Show this at startup</label><span><button class="btn nt">Next Tip</button><button class="btn def cl3">Close</button></span></div></div>',onOpen:function(e){
-    e.style.height='auto';var t=$('#tiptx',e);t.textContent=TIPS[i];$('#tipchk',e).checked=store('notips')!=='1';
-    $('.nt',e).addEventListener('click',function(){i=(i+1)%TIPS.length;t.textContent=TIPS[i]});
-    $('.cl3',e).addEventListener('click',function(){store('notips',$('#tipchk',e).checked?'0':'1');closeWin('welcome')});
+APPS.welcome=function(force){
+  openWin({id:'welcome',title:'Welcome',ic:'help',dlg:true,w:400,h:200,body:'<div class="body"><div class="tip">'+ICONS.info+'<div><div style="font-weight:bold;margin-bottom:6px">Welcome to Moschovitis 95</div><div class="tx2">Hi, I am George, web developer and SOC analyst.<br><br>This is my homepage, built to feel like an old PC. Double-click around, drag windows, pet the cat. The <b>Contact</b> icon is the serious one.</div></div></div><div class="foot" style="padding:0 14px 12px"><button class="btn def cl3">OK</button></div></div>',onOpen:function(e){
+    e.style.height='auto';$('.cl3',e).addEventListener('click',function(){store('welcomed','1');closeWin('welcome')});$('.cl3',e).focus();
   }});
 };
 var KON=[38,38,40,40,37,39,37,39,66,65],kp=0;
@@ -914,7 +910,7 @@ function boot(force){
   var b=$('#boot'),post=$('#post');var skip=false;
   try{if(!force&&sessionStorage.getItem('booted')){b.hidden=true;setWall(store('wall')||'athens',false);resetIdle();return}}catch(e){}
   b.hidden=false;b.classList.remove('splash');post.innerHTML='';
-  function done(){if(skip)return;skip=true;b.hidden=true;b.classList.remove('splash');try{sessionStorage.setItem('booted','1')}catch(e){}setWall(store('wall')||'athens',false);beep(CHIME);resetIdle();logEv('i','System','Boot complete');document.removeEventListener('keydown',done,true);b.removeEventListener('click',done);if(store('notips')!=='1')setTimeout(function(){APPS.welcome()},300)}
+  function done(){if(skip)return;skip=true;b.hidden=true;b.classList.remove('splash');try{sessionStorage.setItem('booted','1')}catch(e){}setWall(store('wall')||'athens',false);beep(CHIME);resetIdle();logEv('i','System','Boot complete');document.removeEventListener('keydown',done,true);b.removeEventListener('click',done);if(store('welcomed')!=='1')setTimeout(function(){APPS.welcome()},300)}
   document.addEventListener('keydown',done,true);b.addEventListener('click',done);
   var i=0;(function next(){if(skip)return;if(i>=POST.length){setTimeout(function(){if(skip)return;b.classList.add('splash');setTimeout(done,reduce?400:2600)},400);return}
     var t=POST[i++],d=el('<div class="l"></div>');post.appendChild(d);
