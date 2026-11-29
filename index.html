@@ -343,6 +343,10 @@ ME.sites=[
   {t:'pegasusac.net',u:'https://pegasusac.net',ic:'site_pegasus'},
   {t:'agrofy.gr',u:'https://agrofy.gr',ic:'site_agro'}
 ];
+var SITE_ICONS={web:'web',pap:'site_pap',bug:'site_bug',fire:'site_fire',quake:'site_quake',pegasus:'site_pegasus',agro:'site_agro',folder:'folder',doc:'doc',mail:'mail'};
+function guessIcon(d){d=d.toLowerCase();if(/papargyr/.test(d))return 'site_pap';if(/apentom|bug|pest/.test(d))return 'site_bug';if(/fwti|foti|fire|pyr/.test(d))return 'site_fire';if(/seism|quake/.test(d))return 'site_quake';if(/pegasus/.test(d))return 'site_pegasus';if(/agro|farm/.test(d))return 'site_agro';return 'web'}
+function parseSites(txt){var out=[];txt.split(/\r?\n/).forEach(function(l){l=l.trim();if(!l||l.charAt(0)==='#')return;var p=l.split('|').map(function(x){return x.trim()});var u=p[0].replace(/\/+$/,'');if(!/^https?:\/\//i.test(u))u='https://'+u;var host=u.replace(/^https?:\/\//i,'').replace(/^www\./,'').split('/')[0];var ic=p[2]&&SITE_ICONS[p[2].toLowerCase()]?SITE_ICONS[p[2].toLowerCase()]:guessIcon(host);out.push({t:p[1]||host,u:u,ic:ic})});return out}
+try{fetch('sites.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var list=parseSites(t);if(list.length){ME.sites=list;if(WM.wins.sites){closeWin('sites');APPS.sites()}}}).catch(function(){})}catch(e){}
 ME.links=[
   {t:'GitHub',d:'code and projects',u:ME.github,ic:'github'},
   {t:'LinkedIn',d:'the formal version',u:ME.linkedin,ic:'linkedin'},

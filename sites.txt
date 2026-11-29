@@ -1,0 +1,12 @@
+# My Websites
+# One site per line. Lines that start with # are ignored.
+# Format:  domain | label (optional) | icon (optional)
+# Icons:   web, pap, bug, fire, quake, pegasus, agro, folder, doc, mail
+# If you leave the icon out, one is picked from the domain name, or "web" is used.
+
+papargyropoulos.com
+apentomosi-messinia.gr
+fwties.gr
+seismos-twra.gr
+pegasusac.net
+agrofy.gr
